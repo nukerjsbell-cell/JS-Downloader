@@ -8,21 +8,23 @@ A dropped connection can cost hours on a large transfer. JS Downloader saves and
 
 **Windows 10 (1809+) and Windows 11 · x64 · GPL-3.0-only**
 
+[![Windows checks](https://github.com/nukerjsbell-cell/JS-Downloader/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nukerjsbell-cell/JS-Downloader/actions/workflows/ci.yml)
+
 [Download](#download) · [Quick start](#quick-start) · [Screenshots](docs/media/README.md) · [Features](#features) · [Documentation](#documentation) · [Performance](#performance-and-reliability) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [License](LICENSE)
 
 ![The Obsidian dashboard showing transfer speed, queue status, and checkpoint coverage](docs/media/dashboard.png)
 
 ## Download
 
-Open [GitHub Releases](../../releases) and expand **Assets** under version **0.3.0**.
+Open the [v0.3.0 prerelease](https://github.com/nukerjsbell-cell/JS-Downloader/releases/tag/v0.3.0) for release notes, checksums and all assets.
 
 | File | Use it when |
 | --- | --- |
-| `JSDownloader-v0.3.0-Windows-x64-Setup.exe` | You want the recommended installation, a Start Menu shortcut, and Windows uninstallation. |
-| `JSDownloader-v0.3.0-Windows-x64-Portable.zip` | You want to extract the complete application to a folder you choose. Settings and history still use LocalAppData. |
-| **Source code (zip)** | You want to inspect, modify, or compile the application. Follow the [build guide](docs/DEVELOPMENT.md). |
+| [Windows x64 installer](https://github.com/nukerjsbell-cell/JS-Downloader/releases/download/v0.3.0/JSDownloader-v0.3.0-Windows-x64-Setup.exe) | You want the recommended installation, a Start Menu shortcut, and Windows uninstallation. |
+| [Portable ZIP](https://github.com/nukerjsbell-cell/JS-Downloader/releases/download/v0.3.0/JSDownloader-v0.3.0-Windows-x64-Portable.zip) | You want to extract the complete application to a folder you choose. Settings and history still use LocalAppData. |
+| [Source code ZIP](https://github.com/nukerjsbell-cell/JS-Downloader/releases/download/v0.3.0/JSDownloader-v0.3.0-Source.zip) | You want to inspect, modify, or compile the application. Follow the [build guide](docs/DEVELOPMENT.md). |
 
-Direct HTTP transfers work without optional engines. Both Windows packages use Microsoft's Visual C++ x64 runtime and include Python and Qt. Install optional engines through **Engine manager** for torrents, media processing, and some archive formats. Compare the download's SHA-256 with `SHA256SUMS.txt` before running it. This build is unsigned. [Installation, hash verification, and upgrades](docs/GETTING-STARTED.md)
+Direct HTTP transfers work without optional engines. Both Windows packages use Microsoft's Visual C++ x64 runtime and include Python and Qt. Install optional engines through **Engine manager** for torrents, media processing, and some archive formats. The Windows binaries are unsigned. Compare the download's SHA-256 before running it. [Checksums](https://github.com/nukerjsbell-cell/JS-Downloader/releases/download/v0.3.0/SHA256SUMS.txt) · [Installation guide](docs/GETTING-STARTED.md)
 
 ## Quick start
 
