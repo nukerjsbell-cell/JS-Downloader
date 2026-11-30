@@ -1,0 +1,13 @@
+* text=auto whitespace=trailing-space,space-before-tab,cr-at-eol,-blank-at-eof
+*.py text eol=lf
+*.js text eol=lf
+*.cs text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+/requirements.lock text eol=lf
+/LICENSE -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+/licenses/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+/assets/fonts/*-OFL.txt -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+*.png binary
+*.ttf binary
+*.wav binary

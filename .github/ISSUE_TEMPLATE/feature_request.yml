@@ -1,0 +1,16 @@
+name: Feature request
+description: Describe a workflow you want to improve
+labels: [enhancement]
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What do you need to do?
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: What result would solve the problem?
+    validations:
+      required: true

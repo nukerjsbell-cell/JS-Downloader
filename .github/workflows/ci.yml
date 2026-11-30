@@ -1,0 +1,43 @@
+name: Windows checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version-file: .python-version
+          architecture: x64
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Syntax and lint
+        run: |
+          python -m compileall -q -x '(^|[\\/])[.](git|venv)([\\/]|$)' .
+          python -m ruff check .
+      - name: Browser manifests and documentation
+        run: python scripts/validate_source.py
+      - name: Fetch verified test engines
+        run: python scripts/install_test_engines.py
+      - name: Regression tests
+        run: python -m unittest discover -v
+      - name: Dependency advisories
+        run: python -m pip_audit --disable-pip --no-deps -r requirements-qa.txt
+      - name: Build and inspect runtime
+        run: |
+          python -m venv .venv-runtime
+          .\.venv-runtime\Scripts\python.exe -m pip install -r requirements.txt
+          .\.venv-runtime\Scripts\python.exe build_windows.py --no-zip
+          python scripts/validate_source.py --payload dist/v0.3.0/JSDownloader

@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>JS Downloader integration</title><style>
+:root{color-scheme:dark;font:15px/1.5 system-ui;background:#120f18;color:#f7f1ff}main{max-width:34rem;margin:3rem auto;padding:2rem;background:#201929;border-radius:16px}h1{font-size:1.6rem}label{display:block;margin:1rem 0}input[type=text],input[type=number]{display:block;background:#16121c;color:inherit;border:1px solid #645477;padding:.5rem;width:95%;border-radius:5px}button{background:#ae85ef;color:#15101c;border:0;padding:.55rem .9rem;border-radius:6px;margin:.25rem}small{color:#c6bbd2}
+</style><main><h1>Browser integration</h1><label><input type="checkbox" id="capture"> Send matching browser downloads to Link grabber</label><label><input type="checkbox" id="pauseAfterHandoff"> Pause the browser transfer after desktop acceptance</label><small>Leave this unchecked to keep the original browser transfer running. Session-dependent files may still require the browser.</small>
+<label>Excluded domains<input id="domains" type="text" placeholder="example.org, another.example"></label>
+<label>File extensions to include<input id="extensions" type="text" placeholder="zip, 7z, mp4 (blank for all)"></label>
+<label>Minimum known size (MiB)<input id="size" type="number" min="0" max="1000000"></label>
+<button id="save">Save settings</button><button id="snooze">Disable for one hour</button><p id="status" role="status"></p></main><script src="options.js"></script></html>

@@ -1,0 +1,28 @@
+# JS Downloader 0.3.0 feature status
+
+| Obsidian workflow | Status |
+| --- | --- |
+| Managed removal | Tested in temporary libraries with the actual Windows Recycle Bin, permanent and bulk file operations, distinct remove-history mode, undo, active-worker pause, per-file confirmation, replaced/locked/missing/read-only inputs, shared files, junctions, hard links, and termination after staging. |
+| Ownership | New publishes register a Windows identity and checksum for each verified output. New HTTP files register exact checkpoint identity. Older outputs and unrecognized temporary files remain conservative. Arbitrary package folders are outside managed relocation. |
+| Compatibility | Additive SQLite tables keep the core schema version at 1. Earlier builds ignore the extra tables. A copied previous library was used for upgrade verification. |
+| Other volumes | Verified transfer and recycling of an isolated file between two separate drive letters on NTFS. Removable and unsupported Recycle Bin behavior was exercised with a simulated unavailable drive. No real detached-drive or SMB destructive test was performed. |
+| Presentation | The Obsidian design covers the original pages, new file/status views and shared widgets. The dashboard shows sampled performance, capacity, queue and retained HTTP data. Some Windows-native dialogs and tray notifications use OS rendering. Motion reduces during gaming and when hidden. Full mode fades the page surface, while Balanced fades the header. |
+| Scope | Tracked temporary files reflect actual engine paths observed during the job. Temporary artifacts that an engine fails to identify and older output files lack an ownership receipt and are not eligible for removal. Recovery from the Recycle Bin is governed by Windows and may return a staged file to its adjacent staging folder. |
+
+## Older workflow coverage
+
+| Area | Status and verification |
+| --- | --- |
+| HTTP recovery | Tested. HTTP 429, 503 and 520 classification, Retry-After, cooldown, jitter, manual retry, conservative TLS/origin errors, HTML refusal, deliberate HTML saves, old checkpoints, redirects, exact-byte recovery, corrupted checkpoints and source changes. |
+| Performance | Tested on a Windows loopback fixture. Variable durable checkpoint size, reused range connections, adaptive worker count up to 16, shared cancellable HTTP bandwidth ceiling. External engines retain per-job limits. Aggregate cross-engine and upload ceilings, temporary priority boosts, and SSD/HDD auto-detection remain unavailable. |
+| Source resolution | GitHub Releases, Dropbox shared-file URL conversion and Internet Archive item metadata use documented public interfaces. Bounded representation sniffing, page-link review and browser handoff are implemented. Real account-specific Google Drive, OneDrive and browser session lending are unavailable. Provider availability varies. |
+| Torrents | Tested with local web seeds, private descriptors, engine termination, piece checks, and a bounded authorized Ubuntu public torrent sample. Public descriptors enable DHT and peer exchange. IPv6 and local peer discovery are opt-in. Unknown magnets limit discovery and work best with an active tracker or a .torrent descriptor. Live peer snapshot, configured tracker hosts and engine telemetry are available. Exact tracker-response diagnostics, per-file priorities and time-based upload schedules are unavailable. |
+| Archives | Tested split volumes, unsafe paths, wrong passwords, corrupted fixtures and policy logic at 200 GiB. Extraction cancellation is supported. Default extraction ceiling is 250 GiB and can be raised. A physical 200 GiB extraction has not been tested. Archive cleanup after extraction is unavailable. Originals remain available. |
+| Media | Tested generated separate audio/video DASH, format inspection, decoding, conversion, and CPU fallback mechanisms. The forced-hardware FFmpeg probe found no usable H.264 hardware encoder on this workstation. The CPU encoder remains available. A platform-wide YouTube/TikTok check and live authenticated extraction were not performed. |
+| Gaming and automation | Gaming cap rebalances active HTTP jobs and relaxes after the configured process disappears. New gaming transfers start with smaller checkpoints and one connection. Overnight admission and dependencies remain supported. Power actions are session-only, explicitly armed, cancellable and disabled by default. The shutdown command was tested with a mock. Windows sleep, shutdown and hibernate were not executed. No recurring bandwidth calendar or per-game behavior rules. |
+| Browser and security | Native host authorization and encrypted handoff were tested. Extension redirection, filtering, acknowledgement and pause behavior were exercised with a simulated browser API. A live three-browser matrix and explicit session lending remain unverified or unavailable. Redacted diagnostics export emits aggregate states, engine versions and database version. |
+| UI and distribution | Purple desktop identity, retry countdown, measured card metrics, peer snapshots, durable byte coverage, compact mode and Windows scaling. Byte coverage maps verified and pending data. It does not mark active and failed range ownership. CPU/disk attribution is available through the benchmark harness rather than a live panel. Package is unsigned. |
+| Database | SQLite user_version stays at 1. Existing queue, settings and block metadata require no schema rewrite. Backups and rollback instructions ship with the project. |
+
+See RELEASE-REPORT.md, BENCHMARKS.md and UPGRADE.md for implementation, verification and recovery detail.
+

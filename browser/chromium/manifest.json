@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "JS Downloader",
+  "description": "Send links you select to the desktop Link Grabber.",
+  "version": "0.3.0",
+  "icons": {"16":"obsidian-16.png","32":"obsidian-32.png","48":"obsidian-48.png","128":"obsidian-128.png"},
+  "options_ui": {"page":"options.html","open_in_tab":true},
+  "optional_permissions":["downloads"],
+  "permissions": [
+    "contextMenus",
+    "nativeMessaging",
+    "storage"
+  ],
+  "action": {},
+  "background": {
+    "service_worker": "background.js"
+  }
+}

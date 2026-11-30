@@ -1,0 +1,21 @@
+name: Bug report
+description: Report a reproducible problem
+labels: [bug]
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: JS Downloader and Windows versions
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce, expected behavior, actual behavior
+      description: Use an authorized public link or synthetic fixture. Remove secrets, private paths and download history.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Redacted diagnostics or screenshot
