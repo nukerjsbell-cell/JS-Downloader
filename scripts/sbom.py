@@ -85,7 +85,7 @@ def main():
     project = library("JS Downloader", version, "GPL-3.0-only", None, "bundled", kind="application")
     project["properties"].append({"name": "js-downloader:git-commit", "value": commit})
     components = []
-    for line in (ROOT / "requirements.lock").read_text(encoding="utf-8").splitlines():
+    for line in (ROOT / "requirements-runtime.txt").read_text(encoding="utf-8").splitlines():
         match = re.match(r"([\w.-]+)==([^\s]+)", line)
         if match:
             name, pinned = match.groups()

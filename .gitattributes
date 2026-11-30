@@ -4,7 +4,7 @@
 *.cs text eol=lf
 *.yml text eol=lf
 *.md text eol=lf
-/requirements.lock text eol=lf
+/requirements*.txt text eol=lf
 /LICENSE -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
 /licenses/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
 /assets/fonts/*-OFL.txt -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

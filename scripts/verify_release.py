@@ -48,7 +48,7 @@ def verify(root):
     })
     check_archive(root / f"{base}-Source.zip", {
         f"{base}/LICENSE", f"{base}/main.py", f"{base}/browser/NativeHost.cs",
-        f"{base}/installer/JSDownloader.iss", f"{base}/requirements.lock",
+        f"{base}/installer/JSDownloader.iss", f"{base}/requirements.txt",
     })
     check_archive(root / f"{base}-Qt-6.12.0-Source.zip", {
         "qtbase-everywhere-src-6.12.0.tar.xz", "qtimageformats-everywhere-src-6.12.0.tar.xz",

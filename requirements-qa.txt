@@ -1,4 +1,4 @@
--r requirements.lock
+-r requirements-runtime.txt
 pywinauto==0.6.9
 paramiko==5.1.0
 bcrypt==5.0.0

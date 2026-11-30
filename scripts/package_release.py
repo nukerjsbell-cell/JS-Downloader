@@ -72,7 +72,7 @@ def version_check():
 
 def check_build_environment():
     requirements = {}
-    for line in ROOT.joinpath("requirements.lock").read_text(encoding="utf-8").splitlines():
+    for line in ROOT.joinpath("requirements-runtime.txt").read_text(encoding="utf-8").splitlines():
         if "==" in line and not line.startswith("#"):
             name, version = line.split("==", 1)
             requirements[name.lower().replace("_", "-")] = version
